@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <title>Caldeiraria Pro | Aproveitamento de Chapas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">CP</div>
+    <div>
+      <h1>Caldeiraria Pro</h1>
+      <p>Calculadora industrial • Tanque cilíndrico vertical</p>
+    </div>
+    <span class="version">MVP 1.0</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MÓDULO 01</p>
+        <h2>Aproveitamento de chapas</h2>
+        <p>Dimensionamento preliminar de virolas, cortes, peso e sobras da parte cilíndrica do tanque.</p>
+      </div>
+      <div class="intro-icon">▤</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><span class="step">01</span><h3>Dados do tanque</h3></div>
+        <span class="muted">Medidas em milímetros</span>
+      </div>
+      <div class="form-grid">
+        <label>Diâmetro interno (mm)<input id="diameter" type="number" min="1" step="1" value="6000"></label>
+        <label>Altura cilíndrica (mm)<input id="height" type="number" min="1" step="1" value="6000"></label>
+        <label>Espessura da chapa (mm)<input id="thickness" type="number" min="0.1" step="0.1" value="6.3"></label>
+        <label>Densidade do material (kg/m³)<input id="density" type="number" min="1" step="1" value="7850"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><span class="step">02</span><h3>Fabricação e chapa comercial</h3></div>
+      </div>
+      <div class="form-grid">
+        <label class="wide">Tipo de fabricação
+          <select id="fabrication">
+            <option value="rolled">Tanque calandrado — virolas</option>
+            <option value="segmented">Montagem por segmentos de chapa</option>
+          </select>
+        </label>
+        <label>Comprimento da chapa (mm)<input id="sheetLength" type="number" min="1" step="1" value="6000"></label>
+        <label>Largura da chapa (mm)<input id="sheetWidth" type="number" min="1" step="1" value="1500"></label>
+        <label>Margem/recorte por lado (mm)<input id="trim" type="number" min="0" step="1" value="0"></label>
+        <label>Folga de montagem por emenda (mm)<input id="gap" type="number" min="0" step="1" value="0"></label>
+      </div>
+      <p class="hint">As dimensões comerciais e as margens são editáveis. O cálculo considera a chapa útil após os recortes informados.</p>
+    </section>
+
+    <div class="actions">
+      <button id="calculate" class="primary">Calcular aproveitamento</button>
+      <button id="reset" class="secondary">Restaurar exemplo</button>
+    </div>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="result-head"><div><p class="eyebrow">RESULTADO DO DIMENSIONAMENTO</p><h2>Resumo calculado</h2></div><span class="status" id="status">Aguardando cálculo</span></div>
+      <div class="metrics">
+        <article class="metric"><span>Chapas estimadas</span><strong id="sheets">—</strong><small>unidades comerciais</small></article>
+        <article class="metric"><span>Peso da parte cilíndrica</span><strong id="weight">—</strong><small>kg • sem tampo e fundo</small></article>
+        <article class="metric"><span>Aproveitamento</span><strong id="utilization">—</strong><small>área útil / área comprada</small></article>
+        <article class="metric"><span>Sobra estimada</span><strong id="scrap">—</strong><small>m² de chapa</small></article>
+      </div>
+      <div class="two-columns">
+        <div class="subpanel">
+          <h3>Plano de virolas</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Item</th><th>Altura (mm)</th><th>Desenvolvimento (mm)</th><th>Chapas</th></tr></thead>
+            <tbody id="courses"></tbody>
+          </table></div>
+        </div>
+        <div class="subpanel">
+          <h3>Detalhamento</h3>
+          <dl class="detail-list">
+            <div><dt>Circunferência calculada</dt><dd id="circumference">—</dd></div>
+            <div><dt>Área cilíndrica</dt><dd id="shellArea">—</dd></div>
+            <div><dt>Área comprada</dt><dd id="purchasedArea">—</dd></div>
+            <div><dt>Área aproveitada</dt><dd id="usedArea">—</dd></div>
+            <div><dt>Peso total das chapas</dt><dd id="purchasedWeight">—</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="notice"><strong>Critério:</strong> estimativa geométrica da superfície cilíndrica. Não inclui fundo, teto, reforços, bocais, escadas, suportes, sobremetal de solda, perdas de corte, deformações de calandragem ou tolerâncias de fabricação. Validar o plano de corte e o projeto antes da fabricação.</div>
+    </section>
+    <footer>Caldeiraria Pro • Ferramenta de apoio ao dimensionamento — não substitui projeto executivo.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
